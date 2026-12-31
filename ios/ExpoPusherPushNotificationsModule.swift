@@ -122,6 +122,11 @@ public class ExpoPusherPushNotificationsModule: Module {
       UNUserNotificationCenter.current().removeAllDeliveredNotifications()
     }
     AsyncFunction("getInitialNotification") { () -> [String: Any]? in
+      if let launch = ExpoPusherAppDelegateSubscriber.launchNotification {
+        ExpoPusherAppDelegateSubscriber.launchNotification = nil
+        self.initialNotification = nil
+        return ExpoPusherPushNotificationsModule.payload(userInfo: launch, state: "opened")
+      }
       let n = self.initialNotification; self.initialNotification = nil; return n
     }
   }
